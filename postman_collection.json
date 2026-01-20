@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "SmartBus API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth: Login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/login?username=admin&password=admin123",
+        "description": "Авторизация. JWT сохраняется автоматически в Cookie."
+      }
+    },
+    {
+      "name": "Auth: Logout",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/logout",
+        "description": "Выход из системы"
+      }
+    },
+    {
+      "name": "Bus: Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"Volvo B9TL\",\n  \"location\": \"Moscow\",\n  \"mode\": \"AUTO\"\n}"
+        },
+        "url": "http://localhost:8080/api/buses"
+      }
+    },
+    {
+      "name": "Bus: Get All",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/buses"
+      }
+    },
+    {
+      "name": "Sensor: Add Data",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bus\": { \"id\": 1 },\n  \"type\": \"TEMP\",\n  \"value\": 22.5\n}"
+        },
+        "url": "http://localhost:8080/api/sensors"
+      }
+    },
+    {
+      "name": "Cabin: Get Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/cabin/status?busId=1"
+      }
+    },
+    {
+      "name": "Mode: Update Settings",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"modeType\": \"COMFORT\",\n  \"musicType\": \"CLASSICAL\",\n  \"targets\": [\n    { \"sensorType\": \"TEMP\", \"value\": 23.0 },\n    { \"sensorType\": \"HUMIDITY\", \"value\": 55.0 },\n    { \"sensorType\": \"CO2\", \"value\": 600.0 }\n  ]\n}"
+        },
+        "url": "http://localhost:8080/api/cabin/mode/settings"
+      }
+    }
+  ]
+}
