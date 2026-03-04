@@ -14,7 +14,8 @@
 
 1. Создайте БД `smartbus_db` в PostgreSQL
 2. Запустите приложение: `mvn spring-boot:run`
-3. Документация: http://localhost:8080/swagger-ui.html
+3. Документация: http://localhost:8080/swagger-ui/index.html
+
 
 ## Учётные данные по умолчанию
 - Логин: `admin`
